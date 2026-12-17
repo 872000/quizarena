@@ -78,6 +78,19 @@ public sealed class QuizGameServiceTests
     }
 
     [Fact]
+    public void JoinRoom_LowercaseCode_StillJoins()
+    {
+        var game = NewService();
+        var room = game.CreateRoom("R", "Host", TwoQuestionSet(), "conn-host");
+
+        // Room codes are shown uppercase, but players may type them lowercase.
+        var joined = game.JoinRoom(room.Code.ToLowerInvariant(), "Player", "conn-2");
+
+        Assert.Equal(room.Code, joined.Code);
+        Assert.Equal(2, room.Players.Count);
+    }
+
+    [Fact]
     public void JoinRoom_UnknownCode_Throws()
     {
         var game = NewService();
